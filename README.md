@@ -52,6 +52,20 @@ git clone https://github.com/a1meon/script-asset-extractor.git ~/.codex/skills/s
 
 完整规则：[道具](references/prop-rules.md)、[场景](references/scene-rules.md)、[人物](references/character-rules.md)、[长剧本和多版本](references/long-script-and-scope.md)。
 
+## 第几集第几场
+
+三张表都有「出现场次」，写清每样资产用在哪几场，如 `1-1，1-2，2-4`。
+
+剧本在项目文件夹里时，会同时在项目的「资产」文件夹存一份 `资产清单.json`。做好的图按清单里的名称命名放进去，支持它的工具（如轻图）就能认出是哪一项，自动记上场次，也能看到还缺哪些图。格式：
+
+```json
+{"version": 1, "assets": [
+  {"kind": "role", "name": "沈知微", "look": "礼服版", "aliases": ["知微"], "usage": ["1-3", "1-4"], "id": "C01-V2"}
+]}
+```
+
+`kind` 是 role（角色）、scene（场景）、prop（道具）。
+
 ## 更新
 
 对智能体说：
